@@ -23,8 +23,9 @@ is **synthetic**.
 | Doctor (queue B) | `dokter.b@klinikflow.test` | `/doctor` |
 | Doctor (queue C) | `dokter.c@klinikflow.test` | `/doctor` |
 
-The password for these demo accounts is given in our submission, not in this
-repository. Patients do not need an account.
+For security, the demo staff password is not committed to this repository; judges
+can request it directly from the team or set `DEMO_STAFF_PASSWORD` when running
+locally. Patients do not need an account.
 
 A five-minute walkthrough:
 
