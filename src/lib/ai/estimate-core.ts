@@ -43,9 +43,8 @@ export type EstimateOutput = {
   model?: string; // Gemini model id used
 };
 
-// Bounds follow the practising doctor's tiers (routine 1-2, mild 2-3,
-// moderate 5-20, complex/procedure 10-30 minutes). The lower bound is 2
-// because a slot shorter than that is not useful for queue planning.
+// Bounds follow practising physicians' tiers in Kediri (routine 2-3, mild 3-5,
+// moderate 5-20, complex/procedure 10-30 minutes).
 export const MIN_MINUTES = 2;
 export const MAX_MINUTES = 30;
 export const DEFAULT_FALLBACK_MINUTES = 5;
@@ -96,11 +95,11 @@ export const FEW_SHOT_EXAMPLES: Array<{ input: PromptPayload; output: { minutes:
   },
   {
     input: { complaint: "Minta surat rujukan ke poli mata untuk periksa kacamata", ageGroup: "adult", visitPurpose: "certificate", isFollowUp: false },
-    output: { minutes: 2, confidence: 0.88, summary: "Pasien meminta surat rujukan ke poli mata untuk pemeriksaan kacamata." },
+    output: { minutes: 3, confidence: 0.88, summary: "Pasien meminta surat rujukan ke poli mata untuk pemeriksaan kacamata." },
   },
   {
     input: { complaint: "Sariawan di bibir bawah sejak 3 hari, perih saat makan", ageGroup: "adult", visitPurpose: "new_complaint", isFollowUp: false },
-    output: { minutes: 3, confidence: 0.85, summary: "Pasien mengeluhkan sariawan di bibir bawah sejak 3 hari yang terasa perih saat makan." },
+    output: { minutes: 4, confidence: 0.85, summary: "Pasien mengeluhkan sariawan di bibir bawah sejak 3 hari yang terasa perih saat makan." },
   },
   {
     input: { complaint: "Kepala pusing, pegal di bahu, dan susah tidur sejak seminggu", ageGroup: "adult", visitPurpose: "new_complaint", isFollowUp: false },
@@ -132,9 +131,9 @@ const SYSTEM_INSTRUCTION = [
   "2. Write a concise 1-2 sentence neutral summary of the reported complaint for the doctor's card.",
   "3. Provide a confidence score between 0 and 1.",
   "",
-  "DURATION TIERS (from a practising GP in Kediri):",
-  "- Routine (blood pressure check, stable medication control, routine labs, certificates or referrals): 1-2 minutes; answer 2.",
-  "- Mild (mild cough or cold, fever for 1-2 days, mild gastritis, mild itch, small mouth ulcer): 2-3 minutes.",
+  "DURATION TIERS (calibrated with practising physicians in Kediri):",
+  "- Routine (blood pressure check, stable medication control, routine labs, certificates or referrals): 2-3 minutes.",
+  "- Mild (mild cough or cold, fever for 1-2 days, mild gastritis, mild itch, small mouth ulcer): 3-5 minutes.",
   "- Moderate (high fever more than 3 days with cough or mild breathlessness, child with fever and vomiting, diarrhoea or vomiting with weakness): 5-20 minutes; up to 20 if an IV drip may be needed; toddlers (ageGroup toddler) up to about 30.",
   "- Complex or procedure (wound care, dressing change, stitches, elderly patient with several chronic complaints, chest pain or severe breathlessness): 10-30 minutes.",
   "",

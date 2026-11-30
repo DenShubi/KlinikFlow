@@ -11,11 +11,11 @@ export type QueueEstimate = EstimateOutput & {
   changeoverMinutes: number; // added for the next patient to come in and sit down
 };
 
-const DEFAULT_CHANGEOVER_MINUTES = 1;
+const DEFAULT_CHANGEOVER_MINUTES = 2;
 const MAX_CHANGEOVER_MINUTES = 10;
 
 // Minutes between one patient leaving and the next being seen (env
-// QUEUE_CHANGEOVER_MINUTES, default 1). Not part of the doctor's ranges.
+// QUEUE_CHANGEOVER_MINUTES, default 2). Not part of the doctors' ranges.
 export function getChangeoverMinutes(): number {
   const parsed = Number.parseInt(process.env.QUEUE_CHANGEOVER_MINUTES?.trim() ?? "", 10);
   if (!Number.isFinite(parsed)) return DEFAULT_CHANGEOVER_MINUTES;

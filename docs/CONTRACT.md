@@ -43,16 +43,16 @@ export async function estimateConsultation(input: EstimateInput): Promise<Estima
 
 Rules:
 
-- Minutes follow a practising GP's tiers: routine 1-2, mild 2-3, moderate
-  5-20 (toddlers up to about 30), complex or procedure 10-30. They are clamped
-  to 2..30.
+- Minutes follow practising physicians' tiers in Kediri: routine 2-3, mild 3-5,
+  moderate 5-20 (toddlers up to about 30), complex or procedure 10-30. They are
+  clamped to 2..30.
 - Never throws. On any error or timeout (`GEMINI_TIMEOUT_MS`, default 4 s) it
   returns `{ minutes: QUEUE_FALLBACK_CONSULT_MINUTES (default 5), source: "fallback" }`.
 - Only `complaint`, `ageGroup`, `visitPurpose`, `hasChronicCondition` and
   `isFollowUp` are sent to Gemini; `ticketId`,
   `doctorId`, the name, phone number, birth date and any exact age stay on the server.
   Gender is not collected.
-- `estimateForQueue` adds `QUEUE_CHANGEOVER_MINUTES` (default 1) for the next
+- `estimateForQueue` adds `QUEUE_CHANGEOVER_MINUTES` (default 2) for the next
   patient to come in. The queue stores that total slot as `predicted_minutes`.
 - File location: `src/lib/ai/estimate.ts`. Farhan owns that folder.
 
@@ -102,7 +102,7 @@ real Gemini output.
 
 The names Farhan needs are in [`.env.example`](../.env.example), under
 "AI estimator": `GEMINI_API_KEY`, `GEMINI_MODEL`, `GEMINI_TIMEOUT_MS`,
-`QUEUE_FALLBACK_CONSULT_MINUTES` (default 5) and `QUEUE_CHANGEOVER_MINUTES` (default 1).
+`QUEUE_FALLBACK_CONSULT_MINUTES` (default 5) and `QUEUE_CHANGEOVER_MINUTES` (default 2).
 
 ## Open questions
 

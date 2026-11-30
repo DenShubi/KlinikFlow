@@ -185,6 +185,15 @@ async function main(): Promise<void> {
   loadEnvFile(".env.local");
   loadEnvFile(".env");
 
+  const timeoutOverride = parsePositiveIntArg("--timeout=", 0);
+  if (timeoutOverride > 0) {
+    process.env.GEMINI_TIMEOUT_MS = String(timeoutOverride);
+  }
+  const fallbackOverride = parsePositiveIntArg("--fallback=", 0);
+  if (fallbackOverride > 0) {
+    process.env.QUEUE_FALLBACK_CONSULT_MINUTES = String(fallbackOverride);
+  }
+
   const datasetPath = path.resolve(process.cwd(), parseArgValue("--dataset=") ?? "data/eval-complaints.json");
   const outPath = path.resolve(process.cwd(), parseArgValue("--out=") ?? "data/eval-report.json");
   const delayMs = parsePositiveIntArg("--delay=", 400);

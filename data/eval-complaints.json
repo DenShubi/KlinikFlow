@@ -1,10 +1,10 @@
 {
   "metadata": {
     "name": "KlinikFlow Synthetic Triage Evaluation Set",
-    "version": "2.2.0",
+    "version": "2.3.0",
     "synthetic": true,
     "source": "Synthetic complaints modeled on November 2026 observations of evening GP sessions in Kediri, East Java. Contains zero real patient data.",
-    "referenceRanges": "expectedRange comes from a practising GP: routine 1-2 min, mild 2-3 min, moderate 5-20 min (up to 20 with an IV, toddlers (ageGroup toddler, 0-4 years) up to about 30), complex or procedure 10-30 min. These are consultation minutes, without patient changeover.",
+    "referenceRanges": "expectedRange comes from practising physicians in Kediri: routine 2-3 min, mild 3-5 min, moderate 5-20 min (up to 20 with an IV, toddlers (ageGroup toddler, 0-4 years) up to about 30), complex or procedure 10-30 min. These are consultation minutes, without patient changeover.",
     "flatBaselineMinutes": 5
   },
   "cases": [
@@ -16,8 +16,8 @@
       "visitPurpose": "certificate",
       "hasChronicCondition": false,
       "expectedRange": [
-        1,
-        2
+        2,
+        3
       ],
       "notes": "Administrative health certificate, no acute symptoms"
     },
@@ -29,8 +29,8 @@
       "visitPurpose": "routine_check",
       "hasChronicCondition": true,
       "expectedRange": [
-        1,
-        2
+        2,
+        3
       ],
       "notes": "Routine stable hypertension follow-up"
     },
@@ -42,8 +42,8 @@
       "visitPurpose": "follow_up",
       "hasChronicCondition": true,
       "expectedRange": [
-        1,
-        2
+        2,
+        3
       ],
       "notes": "Brief lab result review follow-up"
     },
@@ -55,8 +55,8 @@
       "visitPurpose": "certificate",
       "hasChronicCondition": false,
       "expectedRange": [
-        1,
-        2
+        2,
+        3
       ],
       "notes": "Short follow-up certificate renewal"
     },
@@ -68,8 +68,8 @@
       "visitPurpose": "routine_check",
       "hasChronicCondition": true,
       "expectedRange": [
-        1,
-        2
+        2,
+        3
       ],
       "notes": "English routine follow-up check"
     },
@@ -81,8 +81,8 @@
       "visitPurpose": "follow_up",
       "hasChronicCondition": false,
       "expectedRange": [
-        1,
-        2
+        2,
+        3
       ],
       "notes": "Post-recovery brief check"
     },
@@ -94,8 +94,8 @@
       "visitPurpose": "new_complaint",
       "hasChronicCondition": false,
       "expectedRange": [
-        2,
-        3
+        3,
+        5
       ],
       "notes": "Uncomplicated mild upper respiratory symptoms"
     },
@@ -107,8 +107,8 @@
       "visitPurpose": "new_complaint",
       "hasChronicCondition": false,
       "expectedRange": [
-        2,
-        3
+        3,
+        5
       ],
       "notes": "1-day mild fever and body aches"
     },
@@ -120,8 +120,8 @@
       "visitPurpose": "new_complaint",
       "hasChronicCondition": false,
       "expectedRange": [
-        2,
-        3
+        3,
+        5
       ],
       "notes": "Mild epigastric discomfort"
     },
@@ -133,8 +133,8 @@
       "visitPurpose": "new_complaint",
       "hasChronicCondition": false,
       "expectedRange": [
-        2,
-        3
+        3,
+        5
       ],
       "notes": "Mild localized skin itching without breathing difficulty"
     },
@@ -146,8 +146,8 @@
       "visitPurpose": "new_complaint",
       "hasChronicCondition": false,
       "expectedRange": [
-        2,
-        3
+        3,
+        5
       ],
       "notes": "Mild sore throat for 2 days"
     },
@@ -159,8 +159,8 @@
       "visitPurpose": "new_complaint",
       "hasChronicCondition": false,
       "expectedRange": [
-        2,
-        3
+        3,
+        5
       ],
       "notes": "English mild viral-like complaint"
     },

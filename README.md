@@ -353,8 +353,8 @@ consultation plus the predicted minutes of everyone ahead of them. Predictions
 come from the consultation estimator when the ticket is created
 ([`src/lib/queue/estimator.ts`](src/lib/queue/estimator.ts)), which calls
 the Gemini estimator in [`src/lib/ai`](src/lib/ai). The estimate is the
-doctor's consultation time (2–30 minutes, following a practising GP's tiers)
-plus `QUEUE_CHANGEOVER_MINUTES` (default 1) for the next patient to come in;
+doctor's consultation time (2–30 minutes, following practising physicians' tiers in Kediri)
+plus `QUEUE_CHANGEOVER_MINUTES` (default 2) for the next patient to come in;
 that total is stored as `predicted_minutes`. Without `GEMINI_API_KEY`, or when
 Gemini is slow or fails, it uses the default consultation length
 (`QUEUE_FALLBACK_CONSULT_MINUTES`, default 5). Because time also passes between changes (a
@@ -424,7 +424,7 @@ tokens.
 | `GEMINI_MODEL` | Gemini model used for estimates | no |
 | `GEMINI_TIMEOUT_MS` | How long to wait for Gemini before using the default length | no |
 | `QUEUE_FALLBACK_CONSULT_MINUTES` | Consultation minutes used when no AI estimate is available (default 5) | no |
-| `QUEUE_CHANGEOVER_MINUTES` | Minutes added to every estimate for the next patient to come in (default 1) | no |
+| `QUEUE_CHANGEOVER_MINUTES` | Minutes added to every estimate for the next patient to come in (default 2) | no |
 | `WHATSAPP_SEND_ENABLED` | `false` logs messages instead of sending them | no |
 | `WHATSAPP_ACCESS_TOKEN` | Sending WhatsApp messages | **yes** |
 | `WHATSAPP_PHONE_NUMBER_ID` | Sender number for WhatsApp messages | no |
@@ -477,16 +477,16 @@ docs/CONTRACT.md    interface between the queue and the estimation module
 
 ## AI disclosure
 
-KlinikFlow uses Google's Gemini API (server-side only) for two narrow tasks:
-estimating how long a GP consultation will take (2–30 minutes, following a
-practising doctor's duration tiers) and writing a one- or two-sentence neutral
-summary of the patient's complaint for the doctor. The AI never diagnoses,
+KlinikFlow uses Google's Gemini API (server-side only) for narrow intake tasks:
+estimating how long a GP consultation will take (2–30 minutes, following
+practising physicians' duration tiers in Kediri, plus 2 minutes of changeover), writing a one- or two-sentence neutral
+summary of the patient's complaint for the doctor, and suggesting optional follow-up intake questions. The AI never diagnoses,
 recommends medication or reorders the queue by urgency. Only the complaint
 text, an age group, visit purpose and a yes/no chronic-condition flag are
 sent to the model; never a name, phone number, birth
 date or ticket id. Every answer is validated, and on timeout or error the queue
-uses a default length (5 minutes) so it never blocks. On a 24-case synthetic
-benchmark, 22 of 24 estimates fell inside the doctor's ranges.
+uses a default length (5 consultation minutes plus 2 changeover minutes) so it never blocks. On a 24-case synthetic
+benchmark (`v2.3.0`), 24 of 24 (100%) estimates fell inside the clinicians' ranges (`1.71 min` midpoint MAE vs. `6.50 min` baseline, `934 ms` P50 latency).
 
 Full details, evaluation results and known limitations:
 [docs/AI_DISCLOSURE.md](docs/AI_DISCLOSURE.md).

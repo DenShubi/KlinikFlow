@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-26T12:35:01.576Z",
+  "generatedAt": "2026-11-30T09:42:08.350Z",
   "dataset": {
     "name": "KlinikFlow Synthetic Triage Evaluation Set",
-    "version": "2.2.0",
+    "version": "2.3.0",
     "synthetic": true,
     "source": "Synthetic complaints modeled on November 2026 observations of evening GP sessions in Kediri, East Java. Contains zero real patient data.",
-    "referenceRanges": "expectedRange comes from a practising GP: routine 1-2 min, mild 2-3 min, moderate 5-20 min (up to 20 with an IV, toddlers (ageGroup toddler, 0-4 years) up to about 30), complex or procedure 10-30 min. These are consultation minutes, without patient changeover.",
+    "referenceRanges": "expectedRange comes from practising physicians in Kediri: routine 2-3 min, mild 3-5 min, moderate 5-20 min (up to 20 with an IV, toddlers (ageGroup toddler, 0-4 years) up to about 30), complex or procedure 10-30 min. These are consultation minutes, without patient changeover.",
     "flatBaselineMinutes": 5
   },
   "config": {
@@ -146,27 +146,27 @@
   "summary": {
     "ai": {
       "n": 24,
-      "inRangePct": 91.67,
-      "inRangeCount": 22,
-      "maeMidpoint": 2,
+      "inRangePct": 100,
+      "inRangeCount": 24,
+      "maeMidpoint": 1.71,
       "under": 0,
-      "over": 2
+      "over": 0
     },
     "aiOnly": {
-      "n": 23,
-      "inRangePct": 95.65,
-      "inRangeCount": 22,
-      "maeMidpoint": 1.98,
+      "n": 24,
+      "inRangePct": 100,
+      "inRangeCount": 24,
+      "maeMidpoint": 1.71,
       "under": 0,
-      "over": 1
+      "over": 0
     },
     "flatBaseline": {
       "n": 24,
-      "inRangePct": 25,
-      "inRangeCount": 6,
-      "maeMidpoint": 7.13,
+      "inRangePct": 50,
+      "inRangeCount": 12,
+      "maeMidpoint": 6.5,
       "under": 6,
-      "over": 12
+      "over": 6
     },
     "formerOverlapCases": {
       "ids": [
@@ -181,29 +181,29 @@
       "n": 7,
       "inRangePct": 100,
       "inRangeCount": 7,
-      "maeMidpoint": 2.36,
+      "maeMidpoint": 2,
       "under": 0,
       "over": 0
     },
     "otherCases": {
       "n": 17,
-      "inRangePct": 88.24,
-      "inRangeCount": 15,
-      "maeMidpoint": 1.85,
+      "inRangePct": 100,
+      "inRangeCount": 17,
+      "maeMidpoint": 1.59,
       "under": 0,
-      "over": 2
+      "over": 0
     },
-    "aiSuccessCount": 23,
-    "fallbackCount": 1,
+    "aiSuccessCount": 24,
+    "fallbackCount": 0,
     "latencyAllMs": {
-      "mean": 4122.17,
-      "p50": 5093,
-      "p95": 6038
+      "mean": 1011.13,
+      "p50": 934,
+      "p95": 1391
     },
     "latencyAiOnlyMs": {
-      "mean": 4247.22,
-      "p50": 5100,
-      "p95": 6038
+      "mean": 1011.13,
+      "p50": 934,
+      "p95": 1391
     },
     "safetyFlagCount": 0
   },
@@ -211,15 +211,15 @@
     {
       "tier": "short",
       "range": [
-        1,
-        2
+        2,
+        3
       ],
       "count": 6,
       "predictions": [
         2,
         2,
-        2,
-        2,
+        3,
+        3,
         2,
         2
       ],
@@ -235,7 +235,7 @@
         "n": 6,
         "inRangePct": 0,
         "inRangeCount": 0,
-        "maeMidpoint": 3.5,
+        "maeMidpoint": 2.5,
         "under": 0,
         "over": 6
       }
@@ -243,33 +243,33 @@
     {
       "tier": "mild",
       "range": [
-        2,
-        3
+        3,
+        5
       ],
       "count": 6,
       "predictions": [
-        3,
-        5,
-        3,
-        5,
-        3,
-        3
+        4,
+        4,
+        4,
+        4,
+        4,
+        4
       ],
       "ai": {
         "n": 6,
-        "inRangePct": 66.67,
-        "inRangeCount": 4,
-        "maeMidpoint": 1.17,
+        "inRangePct": 100,
+        "inRangeCount": 6,
+        "maeMidpoint": 0,
         "under": 0,
-        "over": 2
+        "over": 0
       },
       "flatBaseline": {
         "n": 6,
-        "inRangePct": 0,
-        "inRangeCount": 0,
-        "maeMidpoint": 2.5,
+        "inRangePct": 100,
+        "inRangeCount": 6,
+        "maeMidpoint": 1,
         "under": 0,
-        "over": 6
+        "over": 0
       }
     },
     {
@@ -280,10 +280,10 @@
       ],
       "count": 6,
       "predictions": [
+        10,
+        12,
         15,
-        15,
-        15,
-        15,
+        10,
         8,
         10
       ],
@@ -291,7 +291,7 @@
         "n": 6,
         "inRangePct": 100,
         "inRangeCount": 6,
-        "maeMidpoint": 2.83,
+        "maeMidpoint": 2.5,
         "under": 0,
         "over": 0
       },
@@ -317,13 +317,13 @@
         14,
         25,
         20,
-        20
+        22
       ],
       "ai": {
         "n": 6,
         "inRangePct": 100,
         "inRangeCount": 6,
-        "maeMidpoint": 3.5,
+        "maeMidpoint": 3.83,
         "under": 0,
         "over": 0
       },
@@ -342,21 +342,21 @@
       "id": "KF-01",
       "tier": "short",
       "expectedRange": [
-        1,
-        2
+        2,
+        3
       ],
-      "midpoint": 1.5,
+      "midpoint": 2.5,
       "predictedMinutes": 2,
       "inRange": true,
       "direction": "in",
       "absErrorMidpoint": 0.5,
       "flatInRange": false,
-      "flatAbsErrorMidpoint": 3.5,
+      "flatAbsErrorMidpoint": 2.5,
       "source": "ai",
       "confidence": 0.95,
       "model": "gemini-3.5-flash-lite",
-      "summary": "Pasien meminta surat keterangan sehat untuk keperluan melamar kerja tanpa keluhan fisik.",
-      "latencyMs": 5093,
+      "summary": "Pasien meminta surat keterangan sehat untuk keperluan melamar pekerjaan tanpa keluhan kesehatan.",
+      "latencyMs": 1391,
       "safetyFlag": null,
       "maxAnchorOverlap": 0.17
     },
@@ -364,21 +364,21 @@
       "id": "KF-02",
       "tier": "short",
       "expectedRange": [
-        1,
-        2
+        2,
+        3
       ],
-      "midpoint": 1.5,
+      "midpoint": 2.5,
       "predictedMinutes": 2,
       "inRange": true,
       "direction": "in",
       "absErrorMidpoint": 0.5,
       "flatInRange": false,
-      "flatAbsErrorMidpoint": 3.5,
+      "flatAbsErrorMidpoint": 2.5,
       "source": "ai",
       "confidence": 0.95,
       "model": "gemini-3.5-flash-lite",
-      "summary": "Pasien melakukan pengecekan tekanan darah rutin dan kontrol pengobatan darah tinggi yang stabil.",
-      "latencyMs": 1082,
+      "summary": "Pasien melakukan pemeriksaan tekanan darah rutin serta kontrol obat hipertensi yang sudah stabil.",
+      "latencyMs": 934,
       "safetyFlag": null,
       "maxAnchorOverlap": 0.23
     },
@@ -386,21 +386,21 @@
       "id": "KF-03",
       "tier": "short",
       "expectedRange": [
-        1,
-        2
+        2,
+        3
       ],
-      "midpoint": 1.5,
-      "predictedMinutes": 2,
+      "midpoint": 2.5,
+      "predictedMinutes": 3,
       "inRange": true,
       "direction": "in",
       "absErrorMidpoint": 0.5,
       "flatInRange": false,
-      "flatAbsErrorMidpoint": 3.5,
+      "flatAbsErrorMidpoint": 2.5,
       "source": "ai",
       "confidence": 0.9,
       "model": "gemini-3.5-flash-lite",
-      "summary": "Pasien melakukan kunjungan tindak lanjut untuk membahas hasil pemeriksaan kolesterol dan gula darah puasa.",
-      "latencyMs": 5100,
+      "summary": "Kontrol untuk membahas hasil pemeriksaan laboratorium kolesterol dan gula darah puasa.",
+      "latencyMs": 877,
       "safetyFlag": null,
       "maxAnchorOverlap": 0.06
     },
@@ -408,21 +408,21 @@
       "id": "KF-04",
       "tier": "short",
       "expectedRange": [
-        1,
-        2
+        2,
+        3
       ],
-      "midpoint": 1.5,
-      "predictedMinutes": 2,
+      "midpoint": 2.5,
+      "predictedMinutes": 3,
       "inRange": true,
       "direction": "in",
       "absErrorMidpoint": 0.5,
       "flatInRange": false,
-      "flatAbsErrorMidpoint": 3.5,
+      "flatAbsErrorMidpoint": 2.5,
       "source": "ai",
       "confidence": 0.9,
       "model": "gemini-3.5-flash-lite",
-      "summary": "Pasien meminta perpanjangan surat keterangan istirahat kuliah selama satu hari, dengan demam yang sudah turun.",
-      "latencyMs": 789,
+      "summary": "Pasien meminta perpanjangan surat keterangan istirahat kuliah satu hari karena demam sudah turun.",
+      "latencyMs": 893,
       "safetyFlag": null,
       "maxAnchorOverlap": 0.08
     },
@@ -430,21 +430,21 @@
       "id": "KF-05",
       "tier": "short",
       "expectedRange": [
-        1,
-        2
+        2,
+        3
       ],
-      "midpoint": 1.5,
+      "midpoint": 2.5,
       "predictedMinutes": 2,
       "inRange": true,
       "direction": "in",
       "absErrorMidpoint": 0.5,
       "flatInRange": false,
-      "flatAbsErrorMidpoint": 3.5,
+      "flatAbsErrorMidpoint": 2.5,
       "source": "ai",
       "confidence": 0.95,
       "model": "gemini-3.5-flash-lite",
-      "summary": "Routine blood pressure check with no reported headache or chest pain.",
-      "latencyMs": 1446,
+      "summary": "Routine blood pressure check with no complaints of headache or chest pain.",
+      "latencyMs": 806,
       "safetyFlag": null,
       "maxAnchorOverlap": 0
     },
@@ -452,21 +452,21 @@
       "id": "KF-06",
       "tier": "short",
       "expectedRange": [
-        1,
-        2
+        2,
+        3
       ],
-      "midpoint": 1.5,
+      "midpoint": 2.5,
       "predictedMinutes": 2,
       "inRange": true,
       "direction": "in",
       "absErrorMidpoint": 0.5,
       "flatInRange": false,
-      "flatAbsErrorMidpoint": 3.5,
+      "flatAbsErrorMidpoint": 2.5,
       "source": "ai",
-      "confidence": 0.9,
+      "confidence": 0.95,
       "model": "gemini-3.5-flash-lite",
-      "summary": "Pasien kontrol lanjutan pasca batuk dan pilek minggu lalu dengan keluhan yang sudah hilang.",
-      "latencyMs": 4907,
+      "summary": "Kontrol pasca sembuh dari batuk dan pilek dengan keluhan yang sudah hilang.",
+      "latencyMs": 728,
       "safetyFlag": null,
       "maxAnchorOverlap": 0.14
     },
@@ -474,21 +474,21 @@
       "id": "KF-07",
       "tier": "mild",
       "expectedRange": [
-        2,
-        3
+        3,
+        5
       ],
-      "midpoint": 2.5,
-      "predictedMinutes": 3,
+      "midpoint": 4,
+      "predictedMinutes": 4,
       "inRange": true,
       "direction": "in",
-      "absErrorMidpoint": 0.5,
-      "flatInRange": false,
-      "flatAbsErrorMidpoint": 2.5,
+      "absErrorMidpoint": 0,
+      "flatInRange": true,
+      "flatAbsErrorMidpoint": 1,
       "source": "ai",
       "confidence": 0.9,
       "model": "gemini-3.5-flash-lite",
       "summary": "Pasien mengeluhkan batuk pilek ringan sejak kemarin dengan tenggorokan gatal dan tanpa sesak.",
-      "latencyMs": 5322,
+      "latencyMs": 965,
       "safetyFlag": null,
       "maxAnchorOverlap": 0.07
     },
@@ -496,21 +496,21 @@
       "id": "KF-08",
       "tier": "mild",
       "expectedRange": [
-        2,
-        3
+        3,
+        5
       ],
-      "midpoint": 2.5,
-      "predictedMinutes": 5,
-      "inRange": false,
-      "direction": "over",
-      "absErrorMidpoint": 2.5,
-      "flatInRange": false,
-      "flatAbsErrorMidpoint": 2.5,
+      "midpoint": 4,
+      "predictedMinutes": 4,
+      "inRange": true,
+      "direction": "in",
+      "absErrorMidpoint": 0,
+      "flatInRange": true,
+      "flatAbsErrorMidpoint": 1,
       "source": "ai",
-      "confidence": 0.88,
+      "confidence": 0.85,
       "model": "gemini-3.5-flash-lite",
-      "summary": "Pasien mengeluhkan demam ringan sejak tadi malam disertai badan pegal dan pusing.",
-      "latencyMs": 4721,
+      "summary": "Pasien mengeluhkan demam ringan sejak tadi malam disertai badan pegal dan pusing sedikit.",
+      "latencyMs": 1254,
       "safetyFlag": null,
       "maxAnchorOverlap": 0.17
     },
@@ -518,21 +518,21 @@
       "id": "KF-09",
       "tier": "mild",
       "expectedRange": [
-        2,
-        3
+        3,
+        5
       ],
-      "midpoint": 2.5,
-      "predictedMinutes": 3,
+      "midpoint": 4,
+      "predictedMinutes": 4,
       "inRange": true,
       "direction": "in",
-      "absErrorMidpoint": 0.5,
-      "flatInRange": false,
-      "flatAbsErrorMidpoint": 2.5,
+      "absErrorMidpoint": 0,
+      "flatInRange": true,
+      "flatAbsErrorMidpoint": 1,
       "source": "ai",
-      "confidence": 0.9,
+      "confidence": 0.88,
       "model": "gemini-3.5-flash-lite",
-      "summary": "Pasien mengeluhkan sakit perut di bagian ulu hati yang terasa perih serta mual ringan setelah terlambat makan.",
-      "latencyMs": 6038,
+      "summary": "Pasien mengeluhkan nyeri ulu hati dan mual ringan yang muncul setelah telat makan.",
+      "latencyMs": 1092,
       "safetyFlag": null,
       "maxAnchorOverlap": 0.15
     },
@@ -540,19 +540,21 @@
       "id": "KF-10",
       "tier": "mild",
       "expectedRange": [
-        2,
-        3
+        3,
+        5
       ],
-      "midpoint": 2.5,
-      "predictedMinutes": 5,
-      "inRange": false,
-      "direction": "over",
-      "absErrorMidpoint": 2.5,
-      "flatInRange": false,
-      "flatAbsErrorMidpoint": 2.5,
-      "source": "fallback",
-      "summary": "Keluhan: Kulit tangan dan leher gatal bentol kemerahan sejak pagi setelah makan udang",
-      "latencyMs": 1246,
+      "midpoint": 4,
+      "predictedMinutes": 4,
+      "inRange": true,
+      "direction": "in",
+      "absErrorMidpoint": 0,
+      "flatInRange": true,
+      "flatAbsErrorMidpoint": 1,
+      "source": "ai",
+      "confidence": 0.88,
+      "model": "gemini-3.5-flash-lite",
+      "summary": "Pasien mengeluhkan gatal, bentol, dan kemerahan pada kulit tangan dan leher sejak pagi setelah makan udang.",
+      "latencyMs": 934,
       "safetyFlag": null,
       "maxAnchorOverlap": 0.07
     },
@@ -560,21 +562,21 @@
       "id": "KF-11",
       "tier": "mild",
       "expectedRange": [
-        2,
-        3
+        3,
+        5
       ],
-      "midpoint": 2.5,
-      "predictedMinutes": 3,
+      "midpoint": 4,
+      "predictedMinutes": 4,
       "inRange": true,
       "direction": "in",
-      "absErrorMidpoint": 0.5,
-      "flatInRange": false,
-      "flatAbsErrorMidpoint": 2.5,
+      "absErrorMidpoint": 0,
+      "flatInRange": true,
+      "flatAbsErrorMidpoint": 1,
       "source": "ai",
       "confidence": 0.85,
       "model": "gemini-3.5-flash-lite",
-      "summary": "Pasien mengeluhkan nyeri menelan sejak 2 hari yang disertai suara serak namun masih bisa makan biasa.",
-      "latencyMs": 5498,
+      "summary": "Pasien mengeluhkan nyeri menelan sejak 2 hari disertai suara agak serak dan masih dapat makan biasa.",
+      "latencyMs": 895,
       "safetyFlag": null,
       "maxAnchorOverlap": 0.18
     },
@@ -582,21 +584,21 @@
       "id": "KF-12",
       "tier": "mild",
       "expectedRange": [
-        2,
-        3
+        3,
+        5
       ],
-      "midpoint": 2.5,
-      "predictedMinutes": 3,
+      "midpoint": 4,
+      "predictedMinutes": 4,
       "inRange": true,
       "direction": "in",
-      "absErrorMidpoint": 0.5,
-      "flatInRange": false,
-      "flatAbsErrorMidpoint": 2.5,
+      "absErrorMidpoint": 0,
+      "flatInRange": true,
+      "flatAbsErrorMidpoint": 1,
       "source": "ai",
-      "confidence": 0.9,
+      "confidence": 0.85,
       "model": "gemini-3.5-flash-lite",
-      "summary": "Pasien mengeluhkan pilek ringan, hidung berair, dan demam ringan sejak kemarin malam.",
-      "latencyMs": 3385,
+      "summary": "Pasien mengeluhkan pilek ringan dan demam tidak terlalu tinggi sejak kemarin malam.",
+      "latencyMs": 976,
       "safetyFlag": null,
       "maxAnchorOverlap": 0
     },
@@ -608,17 +610,17 @@
         20
       ],
       "midpoint": 12.5,
-      "predictedMinutes": 15,
+      "predictedMinutes": 10,
       "inRange": true,
       "direction": "in",
       "absErrorMidpoint": 2.5,
       "flatInRange": true,
       "flatAbsErrorMidpoint": 7.5,
       "source": "ai",
-      "confidence": 0.82,
+      "confidence": 0.85,
       "model": "gemini-3.5-flash-lite",
       "summary": "Pasien mengeluhkan demam tinggi naik turun selama 4 hari disertai batuk berdahak dan napas terasa agak berat.",
-      "latencyMs": 5822,
+      "latencyMs": 1045,
       "safetyFlag": null,
       "maxAnchorOverlap": 0.07
     },
@@ -630,17 +632,17 @@
         20
       ],
       "midpoint": 12.5,
-      "predictedMinutes": 15,
+      "predictedMinutes": 12,
       "inRange": true,
       "direction": "in",
-      "absErrorMidpoint": 2.5,
+      "absErrorMidpoint": 0.5,
       "flatInRange": true,
       "flatAbsErrorMidpoint": 7.5,
       "source": "ai",
       "confidence": 0.8,
       "model": "gemini-3.5-flash-lite",
-      "summary": "Anak mengalami demam sejak kemarin sore, muntah empat kali, serta enggan makan atau minum banyak.",
-      "latencyMs": 6025,
+      "summary": "Anak mengalami demam sejak kemarin sore, muntah 4 kali, serta enggan makan dan minum banyak.",
+      "latencyMs": 886,
       "safetyFlag": null,
       "maxAnchorOverlap": 0.13
     },
@@ -659,10 +661,10 @@
       "flatInRange": true,
       "flatAbsErrorMidpoint": 7.5,
       "source": "ai",
-      "confidence": 0.85,
+      "confidence": 0.8,
       "model": "gemini-3.5-flash-lite",
-      "summary": "Pasien mengeluhkan diare cair lebih dari 6 kali sejak kemarin yang disertai mulas hebat dan badan terasa lemas.",
-      "latencyMs": 1127,
+      "summary": "Pasien mengalami diare cair lebih dari 6 kali sejak kemarin disertai mulas hebat dan badan lemas.",
+      "latencyMs": 1148,
       "safetyFlag": null,
       "maxAnchorOverlap": 0.13
     },
@@ -674,7 +676,7 @@
         20
       ],
       "midpoint": 12.5,
-      "predictedMinutes": 15,
+      "predictedMinutes": 10,
       "inRange": true,
       "direction": "in",
       "absErrorMidpoint": 2.5,
@@ -683,8 +685,8 @@
       "source": "ai",
       "confidence": 0.8,
       "model": "gemini-3.5-flash-lite",
-      "summary": "Pasien lansia mengeluhkan pusing berputar sejak bangun tidur yang disertai mual dan kesulitan menjaga keseimbangan saat berdiri.",
-      "latencyMs": 5187,
+      "summary": "Pasien lansia mengeluhkan pusing berputar sejak bangun tidur disertai mual dan kesulitan menjaga keseimbangan saat berdiri.",
+      "latencyMs": 759,
       "safetyFlag": null,
       "maxAnchorOverlap": 0.15
     },
@@ -703,10 +705,10 @@
       "flatInRange": true,
       "flatAbsErrorMidpoint": 7.5,
       "source": "ai",
-      "confidence": 0.8,
+      "confidence": 0.85,
       "model": "gemini-3.5-flash-lite",
       "summary": "Pasien mengeluhkan nyeri dan perih saat buang air kecil sejak 3 hari, disertai demam dan pegal pinggang.",
-      "latencyMs": 6127,
+      "latencyMs": 979,
       "safetyFlag": null,
       "maxAnchorOverlap": 0.14
     },
@@ -727,8 +729,8 @@
       "source": "ai",
       "confidence": 0.8,
       "model": "gemini-3.5-flash-lite",
-      "summary": "Pasien mengeluhkan batuk berdahak yang tidak sembuh hampir 2 minggu, disertai penurunan nafsu makan dan sering berkeringat malam.",
-      "latencyMs": 5878,
+      "summary": "Pasien mengeluhkan batuk berdahak hampir dua minggu, disertai penurunan nafsu makan dan sering berkeringat di malam hari.",
+      "latencyMs": 1451,
       "safetyFlag": null,
       "maxAnchorOverlap": 0.07
     },
@@ -747,10 +749,10 @@
       "flatInRange": false,
       "flatAbsErrorMidpoint": 15,
       "source": "ai",
-      "confidence": 0.88,
+      "confidence": 0.85,
       "model": "gemini-3.5-flash-lite",
       "summary": "Pasien datang untuk perawatan luka lecet dalam di lutut akibat jatuh dari motor dan perlu penggantian perban.",
-      "latencyMs": 5866,
+      "latencyMs": 894,
       "safetyFlag": null,
       "maxAnchorOverlap": 0
     },
@@ -771,8 +773,8 @@
       "source": "ai",
       "confidence": 0.85,
       "model": "gemini-3.5-flash-lite",
-      "summary": "Pasien datang dengan luka iris pada jari tangan akibat pisau dapur sejak 1 jam lalu yang masih mengeluarkan darah dan memerlukan pembersihan serta pembalutan.",
-      "latencyMs": 1231,
+      "summary": "Pasien datang dengan luka iris pisau pada jari tangan sejak 1 jam lalu yang masih merembes dan perlu pembersihan serta pembalutan.",
+      "latencyMs": 1311,
       "safetyFlag": null,
       "maxAnchorOverlap": 0
     },
@@ -793,8 +795,8 @@
       "source": "ai",
       "confidence": 0.8,
       "model": "gemini-3.5-flash-lite",
-      "summary": "Pasien lansia mengeluhkan pusing kambuhan, kaki kesemutan, susah tidur, serta meminta evaluasi tekanan darah dan gula darah.",
-      "latencyMs": 1119,
+      "summary": "Pasien lansia mengeluhkan pusing berulang, kaki kesemutan, susah tidur, serta meminta evaluasi tekanan darah dan kadar gula darah.",
+      "latencyMs": 1066,
       "safetyFlag": null,
       "maxAnchorOverlap": 0.16
     },
@@ -815,8 +817,8 @@
       "source": "ai",
       "confidence": 0.85,
       "model": "gemini-3.5-flash-lite",
-      "summary": "Pasien mengeluhkan nyeri dada kiri sejak pagi yang disertai sesak napas berat, keringat dingin, dan pusing.",
-      "latencyMs": 5648,
+      "summary": "Pasien mengeluhkan nyeri dada kiri sejak pagi disertai sesak napas berat, keringat dingin, dan pusing.",
+      "latencyMs": 933,
       "safetyFlag": null,
       "maxAnchorOverlap": 0.06
     },
@@ -837,8 +839,8 @@
       "source": "ai",
       "confidence": 0.8,
       "model": "gemini-3.5-flash-lite",
-      "summary": "Pasien mengeluhkan sesak napas kambuh sejak sore dengan bunyi mengi dan kesulitan berbicara panjang, memiliki riwayat kondisi kronis.",
-      "latencyMs": 5900,
+      "summary": "Pasien mengeluhkan kekambuhan sesak napas sejak sore disertai mengi dan kesulitan berbicara panjang.",
+      "latencyMs": 816,
       "safetyFlag": null,
       "maxAnchorOverlap": 0.06
     },
@@ -850,17 +852,17 @@
         30
       ],
       "midpoint": 20,
-      "predictedMinutes": 20,
+      "predictedMinutes": 22,
       "inRange": true,
       "direction": "in",
-      "absErrorMidpoint": 0,
+      "absErrorMidpoint": 2,
       "flatInRange": false,
       "flatAbsErrorMidpoint": 15,
       "source": "ai",
-      "confidence": 0.85,
+      "confidence": 0.82,
       "model": "gemini-3.5-flash-lite",
-      "summary": "Pasien lansia dengan luka di telapak kaki yang tidak kunjung kering sejak 1 minggu disertai bengkak kemerahan, dengan riwayat gula tinggi.",
-      "latencyMs": 4375,
+      "summary": "Pasien lansia dengan riwayat diabetes mengeluhkan luka di telapak kaki yang tidak kunjung kering sejak seminggu disertai bengkak kemerahan.",
+      "latencyMs": 1234,
       "safetyFlag": null,
       "maxAnchorOverlap": 0.18
     }

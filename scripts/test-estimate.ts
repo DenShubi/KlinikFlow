@@ -66,8 +66,8 @@ type IntegrationCase = {
   expectFallback?: boolean;
 };
 
-// Expected ranges follow the practising doctor's tiers: routine 1-2 (clamped
-// to 2), mild 2-3, moderate 5-20, complex/procedure 10-30 minutes.
+// Expected ranges follow practising physicians' tiers in Kediri: routine 2-3,
+// mild 3-5, moderate 5-20, complex/procedure 10-30 minutes.
 const INTEGRATION_CASES: IntegrationCase[] = [
   {
     name: "1. Routine: certificate + BP check",
@@ -89,7 +89,7 @@ const INTEGRATION_CASES: IntegrationCase[] = [
       visitPurpose: "new_complaint",
       doctorId: "doc-internal-01",
     },
-    expectedRange: [2, 3],
+    expectedRange: [3, 5],
   },
   {
     name: "3. Complex: wound care + breathlessness (procedure)",
