@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { IBM_Plex_Mono, Plus_Jakarta_Sans } from "next/font/google";
 import { Suspense, type ReactNode } from "react";
 
+import { Analytics } from "@/components/analytics";
 import { LanguageSwitch } from "@/components/i18n/language-switch";
 import { I18nProvider } from "@/components/i18n/provider";
 import { getDictionary, getLocale } from "@/lib/i18n/server";
@@ -36,6 +37,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Suspense fallback={<div className="flex-1" aria-busy="true" />}>
           <LocaleRoot>{children}</LocaleRoot>
         </Suspense>
+        <Analytics />
       </body>
     </html>
   );
