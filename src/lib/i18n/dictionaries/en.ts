@@ -243,6 +243,10 @@ export const en: Dictionary = {
     email: "Email",
     password: "Password",
     submit: "Sign in",
+    demoTitle: "Demo accounts for judges",
+    demoNote: "All data on this site is synthetic. Pick an account to sign in.",
+    demoPassword: "Password for all accounts",
+    demoUse: "Sign in",
     errors: {
       missing: "Enter your email and password.",
       wrong: "Wrong email or password.",

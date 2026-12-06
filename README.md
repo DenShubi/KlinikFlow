@@ -419,6 +419,7 @@ tokens.
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Browser and server access, limited by row-level security | no |
 | `SUPABASE_SECRET_KEY` | Trusted server tasks such as seeding and webhooks; bypasses row-level security | **yes** |
 | `DEMO_STAFF_PASSWORD` | Password given to the demo staff accounts by `npm run staff:seed` | **yes** |
+| `DEMO_LOGIN_PASSWORD` | When set, the sign-in page lists the demo accounts with this password and one-click sign-in (demo deployments with synthetic data only) | no |
 | `NEXT_PUBLIC_APP_URL` | Base URL used in links and auth redirects | no |
 | `CLINIC_ALWAYS_OPEN` | `true` treats every doctor as open, ignoring working hours (demos) | no |
 | `GEMINI_API_KEY` | Consultation estimates | **yes** |

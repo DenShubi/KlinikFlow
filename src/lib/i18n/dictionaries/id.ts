@@ -242,6 +242,10 @@ export const id = {
     email: "Email",
     password: "Kata sandi",
     submit: "Masuk",
+    demoTitle: "Akun demo untuk juri",
+    demoNote: "Semua data di situs ini sintetis. Pilih akun untuk masuk.",
+    demoPassword: "Kata sandi semua akun",
+    demoUse: "Masuk",
     errors: {
       missing: "Isi email dan kata sandi.",
       wrong: "Email atau kata sandi salah.",

@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { Brand } from "@/components/brand";
+import { getDemoLogin } from "@/lib/auth/demo";
 import { getDictionary } from "@/lib/i18n/server";
 
 import { LoginForm } from "./login-form";
@@ -21,7 +22,7 @@ export default async function LoginPage() {
           <h1 className="text-[25px] font-extrabold tracking-[-0.03em]">{t.title}</h1>
           <p className="mt-1 text-sm text-muted">{t.sub}</p>
         </div>
-        <LoginForm />
+        <LoginForm demo={getDemoLogin()} />
       </div>
     </main>
   );
