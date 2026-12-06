@@ -1,5 +1,6 @@
 "use client";
 
+import type { RealtimeChannel } from "@supabase/supabase-js";
 import { useRouter } from "next/navigation";
 import { useEffect, useState } from "react";
 
@@ -22,28 +23,45 @@ export function LiveRefresh({ serviceDate }: { serviceDate: string }) {
     let timer: ReturnType<typeof setTimeout> | undefined;
     // A removed channel still reports CLOSED; ignore anything after cleanup.
     let active = true;
+    let channel: RealtimeChannel | undefined;
 
-    const channel = supabase
-      .channel(`queue-tickets-${serviceDate}`)
-      .on(
-        "postgres_changes",
-        { event: "*", schema: "public", table: "queue_tickets", filter: `service_date=eq.${serviceDate}` },
-        () => {
-          // One queue operation can update several rows; refresh once.
-          clearTimeout(timer);
-          timer = setTimeout(() => router.refresh(), 250);
-        },
-      )
-      .subscribe((state) => {
-        if (!active) return;
-        if (state === "SUBSCRIBED") setStatus("live");
-        else if (state === "CHANNEL_ERROR" || state === "TIMED_OUT" || state === "CLOSED") setStatus("offline");
-      });
+    // Realtime checks row-level security with the listener's access token.
+    // Joining before the session is loaded joins as anonymous: RLS then hides
+    // every ticket and no change ever arrives, while the channel still says
+    // SUBSCRIBED. So attach the token first, and again whenever it refreshes.
+    const { data: auth } = supabase.auth.onAuthStateChange((_event, session) => {
+      void supabase.realtime.setAuth(session?.access_token ?? null);
+    });
+
+    void (async () => {
+      const { data } = await supabase.auth.getSession();
+      if (!active) return;
+      if (data.session) await supabase.realtime.setAuth(data.session.access_token);
+      if (!active) return;
+
+      channel = supabase
+        .channel(`queue-tickets-${serviceDate}`)
+        .on(
+          "postgres_changes",
+          { event: "*", schema: "public", table: "queue_tickets", filter: `service_date=eq.${serviceDate}` },
+          () => {
+            // One queue operation can update several rows; refresh once.
+            clearTimeout(timer);
+            timer = setTimeout(() => router.refresh(), 250);
+          },
+        )
+        .subscribe((state) => {
+          if (!active) return;
+          if (state === "SUBSCRIBED") setStatus("live");
+          else if (state === "CHANNEL_ERROR" || state === "TIMED_OUT" || state === "CLOSED") setStatus("offline");
+        });
+    })();
 
     return () => {
       active = false;
       clearTimeout(timer);
-      supabase.removeChannel(channel);
+      auth.subscription.unsubscribe();
+      if (channel) void supabase.removeChannel(channel);
     };
   }, [serviceDate, router]);
 
